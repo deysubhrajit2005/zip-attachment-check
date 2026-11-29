@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ZIP Attachment Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 16px;
+            padding: 10px 24px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 24px;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+        .safe {
+            color: green;
+            background-color: #e6f7e6;
+        }
+        .unsafe {
+            color: red;
+            background-color: #fdeaea;
+        }
+    </style>
+</head>
+<body>
+
+<h1>ZIP Attachment Check</h1>
+
+<form method="post" action="/">
+    <label for="fileName">File name:</label>
+    <input type="text" id="fileName" name="fileName"
+           th:value="${fileName}" placeholder="e.g. photos.zip" required>
+
+    <label for="fileSize">File size (MB):</label>
+    <input type="number" id="fileSize" name="fileSize"
+           th:value="${fileSize}" step="0.01" min="0" placeholder="e.g. 12.5" required>
+
+    <button type="submit">Check</button>
+</form>
+
+<div th:if="${message}" class="result"
+     th:classappend="${safe} ? 'safe' : 'unsafe'"
+     th:text="${message}">
+</div>
+
+</body>
+</html>
